@@ -1,0 +1,13 @@
+# Implementación propuesta — por etapas
+
+Stack propuesto: React + TypeScript + Vite, CSS/SCSS, GSAP + ScrollTrigger, Lenis opcional, Three.js + React Three Fiber/GLSL para efectos selectivos, Web Audio API y HTML5 Audio para material propio. Vercel preferido; GitHub Pages y Railway evaluables. No se ha inicializado aplicación aquí. Verifica versiones y compatibilidad antes de instalar.
+
+1. Inspeccionar workspace y skills disponibles. Crear estructura React/TS/Vite si no existe. Separar componentes, configuración, datos, medios y docs. Migrar countdown V03 sin regresión visual. Pruebas del reloj en antes/exactamente/después de 2026-12-02T06:00:00Z, zonas horarias, reanudación tras pestaña suspendida, barra de progreso acotada. Preview solo dev.
+2. Crear estreno del álbum y navegación por capítulos. Prototipar una transición orgánica y verificar móvil antes de extender WebGL. Fallback CSS. Control de sonido con gesto.
+3. Construir galería, museo interactivo, reproductor de voz, carta y pista oculta. Separar contenidos en datos editables. Incorporar constelación y mapa de días. Priorizar museo, voz, galería y carta ante fecha próxima.
+4. Integrar playlist como enlace/embed independiente. Web Playback SDK solo si se verifican condiciones actuales, autenticación y elegibilidad Premium de quien escucha; no exponer tokens. El propietario Premium no transfiere su suscripción. Mantener opción abrir Spotify. No sincronizar música de Spotify a montaje audiovisual ni mezclarla con narraciones. Para banda sonora propia, archivos originales/autorizados.
+5. Seguridad: si el requisito es ocultar contenido hasta la fecha, servidor con reloj confiable, bloqueo de rutas, assets privados y respuestas/cache que no filtren contenido previo. Considerar enlace privado con autenticación, tokens o clave compartida; no publicar fotos/voz en Git público. GitHub Pages estático no da bloqueo real. Vercel con funciones y almacenamiento privado es opción a evaluar. No usar solo reloj del navegador, URL secreta, noindex ni CSS como protección.
+6. QA: build, lint, typecheck, pruebas de flujo y reloj; navegador real móvil y escritorio; tacto, teclado, reduced motion, reproducción por gesto y fallback WebGL. Revisar carga/consumo móvil y privacidad. No declarar pruebas físicas iPhone hechas si solo hubo emulación. No desplegar ni publicar hasta autorización.
+
+## Contenido pendiente del usuario
+Fotos reales, imágenes de objetos, historias/hitos, 24 razones, grabaciones de voz, carta final, composición original, playlist URL y decisión de privacidad/despliegue. No inventarlos. No se requieren para maquetar placeholders.

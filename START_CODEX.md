@@ -1,0 +1,5 @@
+# Prompt inicial para Codex en VS Code
+
+Lee AGENTS.md y todos los documentos de docs/. Inspecciona references/contigo-siempre-v03.html y las dos capturas. Estamos continuando un proyecto de ChatGPT llamado Contigo, siempre — Immersive Edition. Revisa si la skill emil-ui-skills está disponible en tu entorno y úsala si corresponde. La V03 es el countdown aprobado: conserva el vinilo, la tipografía y la jerarquía del contador. La V04 es el diseño conceptual de aniversario, inspirado en David Whyte Experience, no implementado todavía.
+
+Primero inspecciona el workspace y presenta un plan breve y la estructura de archivos. Después inicia la fase 1 del plan: scaffold React + TypeScript + Vite si procede, migración fiel del countdown V03, configuración de fecha CDMX y pruebas. No modifiques la referencia original. Usa placeholders para contenido privado, no inventes recuerdos. Todavía no implementes todo WebGL ni hagas deploy/push. Al acabar, ejecuta las pruebas pertinentes y documenta resultados y próximos pasos en docs/DECISIONS.md. Mantén el proyecto listo para continuar con el estreno del álbum y Liquid Cinema en la siguiente fase.
