@@ -36,3 +36,8 @@
 @media(max-width:360px){.locked .day-block strong{font-size:68px}.locked .track-main{gap:13px}.locked .time-digits strong{font-size:29px}.locked .day-block{gap:4px}.locked .track-note{font-size:8px}.locked .time-digits small{font-size:7px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Release-day handoff of the public build to the private edition */
+.handoff{min-height:100svh;display:grid;place-content:center;gap:18px;text-align:center;background:var(--black);color:var(--ivory)}
+.handoff p{margin:0;font:400 clamp(30px,6vw,56px)/1.1 var(--serif);letter-spacing:-.04em}
+.handoff a{justify-self:center;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--gold);font:600 12px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-underline-offset:.4em}
+.handoff a:focus-visible{outline:2px solid currentColor;outline-offset:4px}

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { AlbumArtwork } from "./AlbumArtwork"
 import { buildSequence } from "./sequence"
 import "./premiere.css"
@@ -19,6 +19,18 @@ export default function Premiere() {
   const heading = useRef<HTMLHeadingElement>(null)
   const skip = useRef<HTMLButtonElement>(null)
   const start = useRef<HTMLButtonElement>(null)
+
+  // The last page of the album returns here, to the closed edition, without sound.
+  useEffect(() => {
+    const restart = () => {
+      setMuseum("closed")
+      setPhase("cover")
+      window.scrollTo({top:0, behavior:"instant"})
+      requestAnimationFrame(() => start.current?.focus({preventScroll:true}))
+    }
+    window.addEventListener("contigo:restart", restart)
+    return () => window.removeEventListener("contigo:restart", restart)
+  }, [])
 
   useLayoutEffect(() => {
     if (phase === "dedication") heading.current?.focus({preventScroll: true})

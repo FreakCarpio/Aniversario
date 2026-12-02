@@ -7,11 +7,16 @@
     "strict": true,
     "noEmit": true,
     "types": [
-      "vite/client"
+      "vite/client",
+      "node"
     ],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true
   },
   "include": [
-    "src"
+    "src",
+    "server",
+    "functions",
+    "vite.config.ts"
   ]
 }

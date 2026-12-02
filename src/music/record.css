@@ -1,0 +1,102 @@
+.record-room {--ink:#54262c;--rule:#6f4c403d;position:relative;isolation:isolate;overflow-x:clip;color:var(--ink);font-family:var(--sans)}
+.record-room :is(button,a) {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.record-room :is(button,a,iframe):focus-visible {outline:2px solid currentColor;outline-offset:3px}
+/* The night of the atlas fades over the paper table of the premiere, and the table into the coda */
+.record-spread {
+  --dawn:clamp(150px,30svh,320px);--dusk:clamp(56px,7vw,110px);
+  position:relative;isolation:isolate;min-height:calc(100svh + var(--dawn));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);
+  align-items:center;column-gap:clamp(28px,4.5vw,84px);padding:calc(var(--dawn) + clamp(18px,3vw,56px)) clamp(16px,5.5vw,104px) var(--dusk);
+  background:linear-gradient(#151316,#1a1417 10%,#35212a 32%,#6a4a43 58%,#b4927640 86%,transparent) top / 100% var(--dawn) no-repeat,
+    linear-gradient(transparent,#d3b996) bottom / 100% var(--dusk) no-repeat,
+    linear-gradient(129deg,#fff1d9bc 2%,#f3dfbf91 38%,#ead2ae80 67%,#a0795145),url("../premiere/materials/papel.webp") 50% / 245px 155px,#dfc6a7
+}
+/* While the record passes over the title of the atlas coda, a keyboard visit still shows it */
+.atlas-next:focus-within {opacity:1!important}
+.record-spread::before {content:"";position:absolute;inset:var(--dawn) 0 0;z-index:-1;pointer-events:none;background:linear-gradient(128deg,transparent 6%,#654a3524 12%,transparent 17%,transparent 21%,#7053381a 25%,transparent 30%);mask-image:linear-gradient(transparent,#000 240px)}
+.record-objects {position:relative;width:100%;max-width:660px;aspect-ratio:1.08;justify-self:center}
+.record-sleeve {position:absolute;left:-3%;top:37%;width:55%;transform:rotate(-7deg);filter:drop-shadow(2px 3px 1px #32201480) drop-shadow(9px 18px 13px #40302060);user-select:none;-webkit-user-drag:none}
+.record-home {position:absolute;left:32%;top:0;width:66%;aspect-ratio:674/682}
+.record-flight {position:absolute;inset:0;transform-origin:49.85% 49.56%;will-change:transform;pointer-events:none}
+/* The record lifts and lands: a larger, softer shadow while it travels */
+.record-shadow {
+  position:absolute;inset:2.5%;border-radius:50%;background:radial-gradient(closest-side,#3f2419a6 56%,#4a2b1d40 82%,transparent);
+  opacity:calc(var(--land,1) * .8);transform:translate(calc(3% + (1 - var(--land,1)) * 6%),calc(5% + (1 - var(--land,1)) * 9%)) scale(calc(1 + (1 - var(--land,1)) * .07))
+}
+.record-disc {position:absolute;inset:0;overflow:hidden;overflow:clip;mask-image:radial-gradient(circle closest-side at 49.85% 49.56%,#000 calc(var(--fill,1) * 108% - 8%),transparent calc(var(--fill,1) * 108%))}
+.record-spin {position:absolute;inset:0;transform-origin:49.85% 49.56%;container-type:inline-size}
+.record-spin img {display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.record-bands {position:absolute;inset:0;width:100%;height:100%}
+.record-band {fill:none;stroke:#fff0cf;stroke-opacity:0;transition:stroke-opacity .45s}
+.record-band[data-active=true] {stroke-opacity:.3}
+.record-gap {fill:none;stroke:#fbe9cb;stroke-opacity:.26;stroke-width:1.1}
+.record-inscription {position:absolute;top:40.8%;left:49.85%;transform:translate(-50%,-50%);font:italic 2.9cqw/1.1 var(--serif);white-space:nowrap;color:var(--ink)}
+/* Liner notes: a loose insert on the table */
+.liner {
+  position:relative;width:100%;max-width:560px;padding:clamp(22px,2.6vw,42px) clamp(18px,2.6vw,42px) 14px;
+  background:linear-gradient(172deg,#fbf5eaf2,#f4e9d6e8 55%,#eadbc2e6),url("../premiere/materials/papel.webp") center / 205px 110px,#f1e5d1;
+  box-shadow:1px 2px 2px #4e392b38,6px 16px 26px -14px #36211cd9
+}
+.liner-imprint {display:flex;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--rule);font:600 10px/1.5 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#6b5148}
+.liner h2 {margin:20px 0 0;font:400 clamp(40px,4.3vw,70px)/.95 var(--serif);letter-spacing:-.06em;color:#3b2427}
+.liner h2 em {display:block;color:#6a2c3b;font-weight:400}
+.liner h2:focus,.record-coda h2:focus {outline:none}
+.liner h2:focus-visible em,.record-coda h2:focus-visible em {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.liner-epigraph {margin:16px 0 24px;max-width:34ch;font:italic 400 clamp(17px,1.4vw,21px)/1.48 var(--serif);color:#6c4f45;text-wrap:pretty}
+.song-list {list-style:none;margin:0;padding:0;border-top:1px solid #6f4c4066}
+.song-list li {border-bottom:1px solid var(--rule)}
+.song-list button {
+  width:100%;min-height:48px;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;column-gap:10px;align-items:baseline;
+  padding:12px 0;border:0;background:none;color:#5b4540;text-align:left;cursor:pointer
+}
+.song-number {position:relative;font:500 11px/1 var(--sans);letter-spacing:.09em;color:#74584b}
+.song-title {font:400 clamp(19px,1.55vw,24px)/1.2 var(--serif);letter-spacing:-.02em}
+.song-artist {font:400 12px/1.4 var(--sans);color:#6b5148;text-align:right}
+.song-list [aria-pressed=true] {color:#5a2333}
+.song-list [aria-pressed=true] .song-number {color:#6a2c3b}
+/* The chosen song is circled by hand, in the same ink as the notes */
+.song-mark {position:absolute;left:-.75em;top:50%;width:3.1em;height:auto;transform:translateY(-52%) rotate(-4deg);overflow:visible;fill:none;stroke:#6a2c3b;stroke-width:1.15;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.song-list [aria-pressed=true] .song-mark {opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.4,1)}
+.liner-note {margin-top:20px;min-height:6em;scroll-margin-bottom:12px}
+/* 23 songs: beside the record the list scrolls within the insert, so the chosen note stays next to it */
+@media(min-width:840px) {.song-list {max-height:min(50svh,520px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6f4c4066 transparent}}
+.note-label {margin:0;font:600 10px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#74584b}
+.liner-note h3 {margin:5px 0 0;font:italic 400 clamp(25px,2.2vw,36px)/1.12 var(--serif);letter-spacing:-.03em;color:#4a2a2f}
+.note-image {display:block;width:min(100%,260px);margin-top:14px;box-shadow:1px 2px 2px #4e392b33}
+.note-dedication {margin:12px 0 0;max-width:36ch;font:400 clamp(17px,1.35vw,21px)/1.56 var(--serif);color:#43302d;overflow-wrap:anywhere;white-space:pre-line}
+.note-pending {margin:12px 0 0;font:italic 400 17px/1.5 var(--serif);color:#6b5148}
+.note-invite {margin:0;font:400 14px/1.6 var(--sans);color:#6e5850}
+.listen {margin-top:16px;padding-top:4px;border-top:1px solid var(--rule)}
+.listen-actions {display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}
+.listen-actions :is(button,a),.liner-colophon :is(button,a),.record-coda button {
+  min-height:44px;display:inline-flex;align-items:center;gap:.4em;padding:6px 0;border:0;background:none;color:#4f2a30;
+  font:500 13px/1.4 var(--sans);text-decoration:underline;text-underline-offset:.32em;text-decoration-color:#9a7766;cursor:pointer
+}
+.listen-actions .listen-open {font:italic 400 21px/1.2 var(--serif);text-decoration:none}
+.listen-open span {font:400 17px var(--sans)}
+.listen-open[aria-disabled=true] {opacity:.55;cursor:progress}
+/* The official player needs 280 px; on narrow sheets it borrows the margins */
+.spotify-slot {display:grid;min-height:152px;margin:8px min(0px,(100% - 280px) / 2) 0}
+.spotify-slot[hidden] {display:none}
+.listen-status:empty {margin:0}
+.listen-status {margin:8px 0 0;font:400 13px/1.55 var(--sans);color:#6e5348}
+.listen-note {margin:8px 0 0;font:400 11.5px/1.55 var(--sans);color:#6b5148}
+.liner-colophon {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 18px;margin-top:20px;padding-top:4px;border-top:1px solid var(--rule);font:400 11.5px/1.5 var(--sans);color:#6b5148}
+/* Back of the record: toward the letter of the next chapter */
+.record-coda {
+  min-height:max(78svh,460px);display:grid;place-content:center;justify-items:center;padding:clamp(80px,11vw,150px) 16px max(40px,env(safe-area-inset-bottom));
+  text-align:center;color:#f1e6d4;background:linear-gradient(#d3b996,#8d6a54 14%,#4b2d32 36%,#1c1316 62%,#090909 90%)
+}
+.record-coda p {margin:0;font:400 clamp(14px,1.6vw,23px)/1.8 var(--hand);color:#d5bb96}
+.record-coda h2 {margin:12px 0 22px;font:400 clamp(44px,6vw,100px)/.96 var(--serif);letter-spacing:-.065em;color:#f1e6d4}
+.record-coda h2 em {display:block;color:#dabc88;font-weight:400}
+.record-coda button {color:#ead7bc;text-decoration-color:currentColor}
+@media(max-width:839px) {
+  .record-spread {grid-template-columns:100%;row-gap:clamp(18px,4vw,32px);align-content:start;padding-inline:clamp(16px,4vw,32px)}
+  .record-objects {max-width:560px;aspect-ratio:1.12}
+  .record-sleeve {left:-5%;top:22%;width:58%}
+  .record-home {left:31%;top:0;width:69%}
+  .liner {max-width:600px;justify-self:center}
+  .song-list button {grid-template-columns:2.6em minmax(0,1fr)}
+  .song-artist {grid-column:2;text-align:left;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce) {.record-band,.song-list [aria-pressed=true] .song-mark {transition:none}}

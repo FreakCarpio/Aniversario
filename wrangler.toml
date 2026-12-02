@@ -1,0 +1,9 @@
+# Cloudflare Pages: private edition. Change `name` if the Pages project is called differently.
+# Secrets (never in Git): ACCESS_TEAM_DOMAIN, ACCESS_AUD, ALLOWED_EMAILS. See docs/PRIVATE_DELIVERY.md.
+name = "contigo-siempre"
+pages_build_output_dir = "release-private/site"
+compatibility_date = "2026-11-01"
+
+[[r2_buckets]]
+binding = "MEMORIA"
+bucket_name = "contigo-siempre-private"

@@ -10,6 +10,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "playwright": "^1.65.1",
@@ -21,7 +22,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "test": "node --test tests/clock.test.mjs"
+    "test": "node --test tests/clock.test.mjs tests/access.test.mjs",
+    "build:private": "node scripts/build-private.mjs"
   },
   "overrides": {
     "rollup": "npm:@rollup/wasm-node@4.44.1"

@@ -1,3 +1,5 @@
+import {GalleryEntrance} from "../gallery/GalleryEntrance"
+import type {CSSProperties} from "react"
 import {useLayoutEffect, useRef, useState} from "react"
 import {gsap} from "gsap"
 import {ScrollTrigger} from "gsap/ScrollTrigger"
@@ -54,7 +56,7 @@ export default function Museum({entered,onEnter,onReturn,letter}:Props) {
     target?.focus({preventScroll:true})
     target?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"})
   }
-  return <main ref={root} className={"museum "+(entered?"is-open":"is-entering")} aria-label="Museo de recuerdos" inert={!entered}>
+  return <><main style={{"--branch-photo": `url("${import.meta.env.BASE_URL}_memoria/ramas.webp")` } as CSSProperties} ref={root} className={"museum "+(entered?"is-open":"is-entering")} aria-label="Museo de recuerdos" inert={!entered}>
     <section className="memory-sheet" aria-labelledby="museum-title">
       <div className="canopy-shadow" aria-hidden="true"/>
       <header className="museum-nav"><button onClick={onReturn}>Volver a la carta</button>
@@ -68,8 +70,8 @@ export default function Museum({entered,onEnter,onReturn,letter}:Props) {
           <div className="print" ref={stage} data-revealed={revealed}>
             <div className="ink-ground" aria-hidden="true"/>
             {!missing && <>
-              <img className="whole-print" src="/_memoria/retrato.webp" alt={revealed?"Sol con Snoopy y un ramo de flores al aire libre.":""} onError={()=>setMissing(true)} draggable={false}/>
-              <img className="cut-print" src="/_memoria/snoopy.webp" alt={revealed?"":"Snoopy entre las flores del ramo."} onError={()=>setMissing(true)} draggable={false}/>
+              <img className="whole-print" src={import.meta.env.BASE_URL + "_memoria/retrato.webp"} alt={revealed?"Sol con Snoopy y un ramo de flores al aire libre.":""} onError={()=>setMissing(true)} draggable={false}/>
+              <img className="cut-print" src={import.meta.env.BASE_URL + "_memoria/snoopy.webp"} alt={revealed?"":"Snoopy entre las flores del ramo."} onError={()=>setMissing(true)} draggable={false}/>
             </>}
             {missing && <span className="missing-print">Fotografía privada disponible en la edición local.</span>}
             <button className="hold-area" aria-label="Recordar con Snoopy" aria-describedby="hold-hint" {...gesture}/>
@@ -87,5 +89,5 @@ export default function Museum({entered,onEnter,onReturn,letter}:Props) {
       <div className="second-grove" aria-hidden="true"/>
       <div><p>El siguiente paisaje</p><h2>Por <em>escribir.</em></h2><button onClick={()=>visit(title.current)}>Volver a Snoopy</button></div>
     </section>}
-  </main>
+  </main>{entered && <GalleryEntrance/>}</>
 }

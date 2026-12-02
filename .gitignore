@@ -9,3 +9,16 @@ media-private/
 
 Nosotros-img/
 docs/review/phase-03/
+docs/review/phase-04/
+docs/review/phase-05/
+docs/review/phase-06/
+docs/review/phase-07/
+# Saved ChatGPT conversation: it carries account identifiers
+references/disco.html
+references/disco_files/
+docs/review/phase-08/
+docs/review/phase-09/
+release-private/
+.wrangler/
+.browsers/
+release-public/
